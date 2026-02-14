@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section mb-0 text-center animate-on-scroll py-5 position-relative">
+    <h1 class="hero-glitch glitch-target text-neon mb-2"
+        style="font-family: var(--font-heading); font-size: 6rem; line-height: 0.9;">GRAB YOUR FIT</h1>
+    <p class="lead text-white animate-flicker mb-4" style="font-family: var(--font-body); letter-spacing: 3px;">ELEVATE
+        YOUR STREET STYLE. WORLDWIDE DELIVERY.</p>
+
+
+
+    <!-- Hype CTAs -->
+    <div class="d-flex justify-content-center gap-4 mb-5">
+        <button class="btn-hype"
+            onclick="document.getElementById('latest-drops').scrollIntoView({behavior: 'smooth'})">SHOP DROPS</button>
+        <button class="btn-hype btn-hype-outline"
+            onclick="document.getElementById('all-collection').scrollIntoView({behavior: 'smooth'})">VIEW ALL</button>
+    </div>
+</div>
+
+<!-- Infinite Ticker -->
+<div class="ticker-wrap mb-5">
+    <div class="ticker">
+        <div class="ticker-item">LIMITED DROP • WORLDWIDE SHIPPING • PREMIUM STREETWEAR • GRAB YOUR FIT • LIMITED DROP •
+            WORLDWIDE SHIPPING • PREMIUM STREETWEAR • GRAB YOUR FIT • </div>
+    </div>
+</div>
+
+<!-- Latest Drops (Horizontal Slider) -->
+<div class="mb-5 animate-on-scroll" id="latest-drops">
+    <h3 class="mb-4 text-neon"><span class="me-2">>>></span> LATEST DROPS</h3>
+    <div class="scroll-container">
+        {% for product in latest_drops %}
+        <div class="scroll-item">
+            <div class="product-card h-100">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="bg-secondary d-flex align-items-center justify-content-center text-white"
+                    style="height: 350px;">
+                    <span>No Image</span>
+                </div>
+                {% endif %}
+
+                <div class="product-overlay">
+                    <h5 class="text-neon mb-1">{{ product.name }}</h5>
+                    <p class="text-white fw-bold mb-2">PKR {{ product.price }}</p>
+                    <a href="javascript:void(0);" class="btn btn-cyber btn-sm w-100" data-bs-toggle="modal"
+                        data-bs-target="#quickViewModal" data-name="{{ product.name }}" data-price="{{ product.price }}"
+                        data-image="{% if product.image %}{{ product.image.url }}{% endif %}"
+                        data-desc="{{ product.description }}" data-url="{% url 'add_to_cart' product.pk %}">
+                        QUICK VIEW
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- All Products Grid -->
+<div class="mb-5 animate-on-scroll">
+    <h3 class="mb-4 text-white"><span class="me-2">///</span> ALL COLLECTION</h3>
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="product-card h-100">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="bg-secondary d-flex align-items-center justify-content-center text-white"
+                    style="height: 350px;">
+                    <span>No Image</span>
+                </div>
+                {% endif %}
+
+                <div class="product-overlay text-center">
+                    <h4 class="text-neon mb-2">{{ product.name }}</h4>
+                    <p class="text-small text-muted mb-3">{{ product.description|truncatechars:50 }}</p>
+                    <div class="d-flex justify-content-between align-items-center px-2">
+                        <span class="fs-4 fw-bold text-white">PKR {{ product.price }}</span>
+                        <a href="javascript:void(0);" class="btn btn-cyber btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#quickViewModal" data-name="{{ product.name }}"
+                            data-price="{{ product.price }}"
+                            data-image="{% if product.image %}{{ product.image.url }}{% endif %}"
+                            data-desc="{{ product.description }}" data-url="{% url 'add_to_cart' product.pk %}">
+                            COP NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<!-- Lifestyle Section -->
+<div class="mb-5 animate-on-scroll">
+    <h3 class="mb-4 text-neon"><span class="me-2">///</span> GRABURFITT IN THE STREETS</h3>
+    <div class="lifestyle-grid">
+        <div class="lifestyle-item">
+            <img src="https://images.unsplash.com/photo-1523396870717-816a210b894d?w=500&auto=format&fit=crop&q=60"
+                alt="Lifestyle 1">
+            <div class="lifestyle-overlay">
+                <span class="lifestyle-text">#GRABURFITT</span>
+            </div>
+        </div>
+        <div class="lifestyle-item">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500&auto=format&fit=crop&q=60"
+                alt="Lifestyle 2">
+            <div class="lifestyle-overlay">
+                <span class="lifestyle-text">STREET</span>
+            </div>
+        </div>
+        <div class="lifestyle-item">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format&fit=crop&q=60"
+                alt="Lifestyle 3">
+            <div class="lifestyle-overlay">
+                <span class="lifestyle-text">HYPE</span>
+            </div>
+        </div>
+        <div class="lifestyle-item">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&auto=format&fit=crop&q=60"
+                alt="Lifestyle 4">
+            <div class="lifestyle-overlay">
+                <span class="lifestyle-text">WORLDWIDE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features / Info Grid -->
+<div class="row g-4 mb-5 animate-on-scroll text-center border-top border-bottom border-secondary py-5">
+    <div class="col-md-4">
+        <h4 class="text-white mb-3" style="font-family: var(--font-heading);">WORLDWIDE SHIPPING</h4>
+        <p class="text-muted">FAST & RELIABLE DELIVERY TO ALL REGIONS.</p>
+    </div>
+    <div class="col-md-4">
+        <h4 class="text-white mb-3" style="font-family: var(--font-heading);">PREMIUM QUALITY</h4>
+        <p class="text-muted">HEAVYWEIGHT COTTON & DURABLE PRINTS.</p>
+    </div>
+    <div class="col-md-4">
+        <h4 class="text-white mb-3" style="font-family: var(--font-heading);">LIMITED DROPS</h4>
+        <p class="text-muted">ONCE IT'S GONE, IT'S GONE FOREVER.</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block modals %}
+<!-- Quick View Modal -->
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img id="modalImg" src="" class="img-fluid border border-secondary" alt="Product">
+                    </div>
+                    <div class="col-md-6">
+                        <h2 id="modalTitle" class="text-neon" style="font-family: var(--font-heading);">PRODUCT NAME
+                        </h2>
+                        <h3 id="modalPrice" class="text-white mb-3">PKR 0.00</h3>
+                        <p id="modalDesc" class="text-muted mb-4">Description...</p>
+
+                        <p class="text-danger fw-bold animate-flicker mb-3">⚠️ ONLY <span id="modalStock">3</span> LEFT!
+                        </p>
+
+                        <form id="modalForm" method="post" action="">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="d-block text-white mb-2 fw-bold">SIZE</label>
+                                <div class="size-selector">
+                                    <input type="radio" name="size" id="ms" value="S"><label for="ms">S</label>
+                                    <input type="radio" name="size" id="mm" value="M" checked><label for="mm">M</label>
+                                    <input type="radio" name="size" id="ml" value="L"><label for="ml">L</label>
+                                    <input type="radio" name="size" id="mxl" value="XL"><label for="mxl">XL</label>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="d-block text-white mb-2 fw-bold">QUANTITY</label>
+                                <input type="number" name="quantity" value="1" min="1" max="5"
+                                    class="form-control bg-dark text-white border-secondary" style="width: 80px;">
+                            </div>
+                            <button type="submit" class="btn btn-hype w-100">ADD TO CART</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

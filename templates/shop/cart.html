@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Shopping Cart</h2>
+
+{% if products %}
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in products %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>PKR {{ item.product.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>PKR {{ item.total }}</td>
+            <td>
+                <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-danger">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-end"><strong>Total:</strong></td>
+            <td><strong>PKR {{ total_price }}</strong></td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+<div class="d-flex justify-content-end">
+    <form method="post" action="{% url 'checkout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-lg">Checkout</button>
+    </form>
+</div>
+{% else %}
+<div class="alert alert-info">Your cart is empty. <a href="{% url 'product_list' %}">Go shopping!</a></div>
+{% endif %}
+{% endblock %}

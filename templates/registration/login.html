@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | GRABURFITT{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card shadow-lg animate-fade-up">
+            <div class="card-header bg-transparent border-bottom-0 text-center pt-5 pb-3">
+                <h3 class="fw-bold mb-0">WELCOME BACK</h3>
+                <p class="text-muted small">Sign in to your account</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form method="post">
+                    {% csrf_token %}
+                    <!-- Styling django form -->
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label text-gray small text-uppercase">{{
+                            field.label }}</label>
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}"
+                            id="{{ field.id_for_label }}" class="form-control" placeholder="Type here...">
+                        {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary w-100 mt-4 py-3">LOGIN TO ACCOUNT</button>
+                </form>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 text-center pb-5">
+                <small class="text-gray">New to the family? <a href="{% url 'register' %}"
+                        class="text-primary text-decoration-none fw-bold">JOIN US</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

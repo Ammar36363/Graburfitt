@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row min-vh-75 align-items-center animate-on-scroll">
+    <!-- Product Image (Left) -->
+    <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="product-card p-2" style="transform: rotate(-2deg); border: 1px solid var(--neon-green);">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}"
+                style="height: 500px; width: 100%; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary d-flex align-items-center justify-content-center text-white"
+                style="height: 500px; width: 100%;">
+                <span>No Image Available</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Product Details (Right) -->
+    <div class="col-lg-5 offset-lg-1">
+        <div class="glass-panel p-4 p-md-5">
+            <h6 class="text-neon mb-2">NEW ARRIVAL ///</h6>
+            <h1 class="display-4 fw-bold mb-3 glitch-target">{{ product.name }}</h1>
+            <p class="display-5 fw-bold text-white mb-4">PKR {{ product.price }}</p>
+
+            <p class="text-muted mb-4">{{ product.description }}</p>
+
+            <!-- Size Selector -->
+            <div class="mb-4">
+                <label class="d-block text-white mb-2 fw-bold">SELECT SIZE</label>
+                <div class="size-selector">
+                    <input type="radio" name="size" id="s" value="S">
+                    <label for="s">S</label>
+
+                    <input type="radio" name="size" id="m" value="M" checked>
+                    <label for="m">M</label>
+
+                    <input type="radio" name="size" id="l" value="L">
+                    <label for="l">L</label>
+
+                    <input type="radio" name="size" id="xl" value="XL">
+                    <label for="xl">XL</label>
+                </div>
+            </div>
+
+            <!-- Quantity Selector & Actions -->
+            <form action="{% url 'add_to_cart' product.id %}" method="post" class="d-flex align-items-end gap-3">
+                {% csrf_token %}
+                <div class="mb-0">
+                    <label class="d-block text-white mb-2 fw-bold">QUANTITY</label>
+                    <input type="number" name="quantity" value="1" min="1" max="10"
+                        class="form-control bg-dark text-white border-secondary" style="width: 80px; height: 50px;">
+                </div>
+
+                <button type="submit" class="btn btn-cyber btn-lg flex-grow-1" style="height: 50px;">
+                    ADD TO CART
+                </button>
+            </form>
+
+            <hr class="border-secondary my-4">
+
+            <div class="d-flex justify-content-between text-muted small">
+                <span>SKU: #GF-{{ product.id|stringformat:"04d" }}</span>
+                <span>Category: Streetwear</span>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'product_list' %}" class="text-white text-decoration-none">
+                &larr; BACK TO DROPS
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

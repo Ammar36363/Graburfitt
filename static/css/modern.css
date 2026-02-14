@@ -1,0 +1,652 @@
+/* Modern Streetwear Theme - GRABURFITT (HYPE SCRIPT) */
+:root {
+    --neon-green: #90E088;
+    /* Mild Green */
+    --neon-purple: #9D00FF;
+    --neon-blue: #00F0FF;
+    --bg-black: #050505;
+    --bg-card: rgba(20, 20, 20, 0.8);
+    --glass-border: rgba(204, 255, 0, 0.2);
+    --text-main: #FFFFFF;
+    --text-muted: #CCCCCC;
+
+    /* Fonts */
+    --font-display: 'Russo One', sans-serif;
+    --font-heading: 'Teko', sans-serif;
+    /* NEW: Impact Font */
+    --font-body: 'Space Grotesk', sans-serif;
+    /* NEW: Tech Font */
+    --font-clean: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+    /* Hide default cursor for custom one */
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-green);
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--neon-green);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+body:hover .cursor-outline {
+    width: 30px;
+    height: 30px;
+}
+
+/* Animated Grid Background */
+.animated-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    perspective: 500px;
+    transform: scale(1.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-green);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-blue);
+}
+
+/* Noise Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTAnIGhlaWdodD0nMjUwJz48ZmlsdGVyIGlkPSdub2lzZSc+PGZlVHVyYnVsZW5jZSB0eXBlPSdmcmFjdGFsTm9pc2UnIGJhc2VGcmVxdWVuY3k9JzAuNjUnIG51bU9jdGF2ZXM9JzMnIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbm9pc2UpJyBvcGFjaXR5PScxJy8+PC9zdmc+');
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 0;
+    /* Blocky look */
+}
+
+.glass-nav {
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--neon-green);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+.brand-font {
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.text-neon {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+}
+
+.text-glitch {
+    position: relative;
+    display: inline-block;
+}
+
+/* Animations */
+@keyframes flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+.animate-flicker {
+    animation: flicker 4s infinite alternate;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    transition: all 0.8s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Buttons */
+.btn-cyber {
+    position: relative;
+    background: black;
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    padding: 12px 30px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    overflow: hidden;
+    transition: 0.2s;
+    border-radius: 0;
+    z-index: 1;
+    font-weight: 400;
+}
+
+.btn-cyber::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--neon-green);
+    transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+    transform: skewX(0deg);
+    /* Removed skew for blocky look */
+}
+
+.btn-cyber:hover {
+    color: black;
+    box-shadow: 5px 5px 0px var(--neon-green);
+    /* Hard shadow */
+}
+
+.btn-cyber:hover::before {
+    width: 100%;
+}
+
+/* Product Cards 3D */
+.product-card-container {
+    perspective: 1000px;
+}
+
+.product-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.1s ease-out, box-shadow 0.2s;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    border-radius: 0;
+    /* Sharp corners */
+}
+
+.product-card:hover {
+    border-color: var(--neon-green);
+    box-shadow: 10px 10px 0px var(--neon-green);
+    /* Blocky shadow */
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, black, transparent);
+    padding: 20px;
+    transform: translateY(100px);
+    transition: 0.4s;
+    opacity: 0;
+}
+
+.product-card:hover .product-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Floating Cart */
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+    z-index: 1000;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.floating-cart:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 30px rgba(0, 255, 157, 0.8);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Horizontal Scroll Snap */
+.scroll-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 20px 0;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.scroll-item {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+}
+
+/* Size Selector Radio */
+.size-selector input {
+    display: none;
+}
+
+.size-selector label {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.size-selector input:checked+label {
+    background: var(--neon-green);
+    color: black;
+    border-color: var(--neon-green);
+}
+
+/* Hype Hero Buttons */
+.btn-hype {
+    padding: 15px 40px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: black;
+    background: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+    z-index: 10;
+    border-radius: 0;
+    font-weight: 400;
+}
+
+.btn-hype:hover {
+    background: black;
+    color: var(--neon-green);
+    box-shadow: 5px 5px 0px var(--neon-green);
+    transform: translate(-2px, -2px);
+}
+
+.btn-hype-outline {
+    background: transparent;
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+}
+
+.btn-hype-outline:hover {
+    background: var(--neon-green);
+    color: black;
+    box-shadow: 5px 5px 0px var(--neon-green);
+}
+
+/* Glitch Hero Text */
+.hero-glitch {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+
+    /* Hype Hero Buttons */
+    .btn-hype {
+        padding: 15px 40px;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        color: var(--bg-black);
+        background: var(--neon-green);
+        border: none;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 10;
+    }
+
+    .btn-hype::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--neon-blue);
+        z-index: -1;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .btn-hype:hover::after {
+        transform: translateX(0);
+    }
+
+    .btn-hype:hover {
+        color: var(--bg-black);
+        box-shadow: 0 0 30px var(--neon-green);
+        transform: scale(1.05) rotate(-2deg);
+    }
+
+    .btn-hype-outline {
+        background: transparent;
+        border: 2px solid var(--neon-purple);
+        color: var(--neon-purple);
+    }
+
+    .btn-hype-outline:hover {
+        background: var(--neon-purple);
+        color: white;
+        box-shadow: 0 0 30px var(--neon-purple);
+    }
+
+    /* Infinite Ticker */
+    .ticker-wrap {
+        width: 100%;
+        overflow: hidden;
+        background: var(--neon-green);
+        padding: 10px 0;
+        white-space: nowrap;
+        position: relative;
+        z-index: 5;
+        transform: rotate(-1deg) scale(1.02);
+        box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        margin-bottom: 40px;
+    }
+
+    .ticker {
+        display: inline-block;
+        animation: marqueen 20s linear infinite;
+    }
+
+    .ticker-item {
+        display: inline-block;
+        padding: 0 2rem;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        color: black;
+        font-weight: 900;
+    }
+
+    @keyframes marqueen {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+
+        100% {
+            transform: translate3d(-50%, 0, 0);
+        }
+
+        /* Assumes duplicated content */
+    }
+
+    /* Glitch Countdown */
+    .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-family: var(--font-heading);
+        color: white;
+        margin-top: 30px;
+    }
+
+    .countdown-box {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--glass-border);
+        padding: 10px 20px;
+        min-width: 80px;
+    }
+
+    .countdown-number {
+        font-size: 2.5rem;
+        color: var(--neon-purple);
+        text-shadow: 2px 2px 0px var(--neon-green);
+    }
+
+    .countdown-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-family: var(--font-body);
+    }
+}
+
+/* Hype Modal */
+.modal-content {
+    background-color: rgba(5, 5, 5, 0.95);
+    border: 1px solid var(--neon-green);
+    backdrop-filter: blur(20px);
+    color: white;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--glass-border);
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Lifestyle Grid */
+.lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.lifestyle-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.lifestyle-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.lifestyle-item:hover img {
+    transform: scale(1.1);
+}
+
+.lifestyle-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 255, 157, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.lifestyle-item:hover .lifestyle-overlay {
+    opacity: 1;
+}
+
+.lifestyle-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 0 0 10px black;
+    transform: rotate(-5deg);
+}
+
+/* Footer Info Columns */
+.footer-column h5 {
+    color: var(--neon-green);
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: 0.2s;
+    font-family: var(--font-body);
+}
+
+.footer-column li a:hover {
+    color: white;
+    padding-left: 5px;
+}

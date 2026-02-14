@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Join Us | GRABURFITT{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card shadow-lg animate-fade-up">
+            <div class="card-header bg-transparent border-bottom-0 text-center pt-5 pb-3">
+                <h3 class="fw-bold mb-0">BECOME A MEMBER</h3>
+                <p class="text-muted small">Create your account to get started</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form method="post">
+                    {% csrf_token %}
+                    <!-- Styling django form manually to ensuring boostrap classes work if widget tweaks needed, else as_p is fine but basic -->
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label text-gray small text-uppercase">{{
+                            field.label }}</label>
+                        <!-- Ensure we render the widget but we might need to rely on widget tweaks or JS if django renders inputs directly. 
+                              For standard UserCreationForm, manual rendering is safer for styling. -->
+                        <div class="input-group">
+                            {{ field }}
+                        </div>
+                        {% if field.help_text %}
+                        <small class="form-text text-muted" style="font-size: 0.75rem;">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary w-100 mt-4 py-3">CREATE ACCOUNT</button>
+                </form>
+            </div>
+            <div class="card-footer bg-transparent border-top-0 text-center pb-5">
+                <small class="text-gray">Already have an account? <a href="{% url 'login' %}"
+                        class="text-primary text-decoration-none fw-bold">LOGIN</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Helper to add form-control class to django rendered inputs if not already present
+    document.querySelectorAll('input').forEach(input => {
+        input.classList.add('form-control');
+        input.classList.add('bg-dark');
+        input.classList.add('text-white');
+        input.classList.add('border-secondary');
+    });
+</script>
+{% endblock %}
